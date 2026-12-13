@@ -2,12 +2,26 @@
 
 from __future__ import annotations
 
+import json
 import os
+from pathlib import Path
 from typing import Any
 
 import streamlit as st
 from PIL import Image
 import google.generativeai as genai
+
+TEMPLATES_PATH = Path(__file__).with_name("templates.json")
+
+
+def load_templates(path: Path = TEMPLATES_PATH) -> dict[str, str]:
+    """Load the prompt templates from the JSON config file."""
+    with path.open(encoding="utf-8") as templates_file:
+        data = json.load(templates_file)
+    return {item["label"]: item["prompt"] for item in data["templates"]}
+
+
+TEMPLATES = load_templates()
 
 genai.configure(api_key=os.environ["GOOGLE_API_KEY"])
 
@@ -34,6 +48,25 @@ st.set_page_config(page_title="AIGENDA — AI Invoice Analyzer")
 st.sidebar.header("RoboBill")
 st.sidebar.write("Made by Swagata Banerjee")
 st.sidebar.write("Powered by Google Gemini AI")
+
+CUSTOM_OPTION = "Custom question"
+
+
+def apply_template() -> None:
+    """Fill the question input with the selected template prompt."""
+    selected = st.session_state.get("template_select")
+    if selected in TEMPLATES:
+        st.session_state["input"] = TEMPLATES[selected]
+
+
+st.sidebar.subheader("Prompt templates")
+st.sidebar.selectbox(
+    "Choose a template",
+    options=[CUSTOM_OPTION, *TEMPLATES],
+    key="template_select",
+    on_change=apply_template,
+)
+
 st.header("RoboBill")
 st.subheader("by IEEE WIE")
 st.subheader("Manage your expenses with RoboBill")

@@ -1,0 +1,28 @@
+{
+  "templates": [
+    {
+      "label": "Extract all line items",
+      "prompt": "Extract all line items from this invoice, including the description, quantity, unit price, and total for each item."
+    },
+    {
+      "label": "Get vendor details",
+      "prompt": "Extract the vendor's name, address, phone number, email, and any tax or registration identifiers."
+    },
+    {
+      "label": "Summarize this invoice",
+      "prompt": "Summarize this invoice in a few concise bullet points, highlighting the most important details."
+    },
+    {
+      "label": "Get total amount",
+      "prompt": "What is the total amount due on this invoice? Include the currency and any subtotal, tax, and discount breakdown."
+    },
+    {
+      "label": "Get due date and payment terms",
+      "prompt": "What is the invoice date, due date, and payment terms? List any accepted payment methods shown."
+    },
+    {
+      "label": "Check tax breakdown",
+      "prompt": "Is there any tax applied to this invoice? Provide the tax breakdown, including rates and amounts."
+    }
+  ]
+}
